@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  [INPUT]: 依赖 comparison-data.js 的配对图像，以及可选 review-data.js 的观察结论
+  [OUTPUT]: 提供可按样本和光影切换的精模渲染对比页，并显示原图、两款结果和复查入口
+  [POS]: 本地静态对比页入口，在浏览器或 GitHub Pages 直接打开
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="10 张原图、5 种光影、50 组并排对照，附光影、材质和结构保留结论。">
+  <meta property="og:title" content="精模渲染对比 · Seedream 5.5 与 5.0 Pro">
+  <meta property="og:description" content="10 张原图、5 种光影、50 组并排对照，支持查看原尺寸成图。">
+  <title>精模渲染对比 · Seedream 5.5 与 5.0 Pro</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script defer src="comparison-data.js"></script>
+  <script defer src="review-data.js"></script>
+  <script defer src="comparison.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <div>
+        <h1>精模渲染对比</h1>
+        <p id="scope" class="scope"></p>
+      </div>
+      <div class="page-links">
+        <a id="review-nav" class="link" href="#review" hidden>对比结论</a>
+      </div>
+    </header>
+    <p id="unavailable" class="unavailable" role="status" hidden>对比数据无法读取。请确认页面与素材位于同一目录。</p>
+    <section id="explorer" aria-label="原图和渲染结果" hidden>
+      <div class="sample-strip" id="sample-strip" role="group" aria-label="选择原图"></div>
+      <div class="compare-heading" id="comparison">
+        <div class="case-heading">
+          <h2 id="sample-name"></h2>
+          <p id="case-detail" class="case-detail"></p>
+        </div>
+        <div id="light-strip" class="light-strip" role="group" aria-label="选择光影"></div>
+      </div>
+      <p id="selection-announcement" class="sr-only" aria-live="polite"></p>
+      <div id="images" class="images">
+        <figure class="image-card original-card" data-image="original">
+          <figcaption><h3>原图</h3><span class="dimensions"></span></figcaption>
+          <button type="button" class="image-frame" aria-label="放大原图"><img alt=""><span class="frame-zoom" aria-hidden="true">放大</span></button>
+        </figure>
+        <figure class="image-card left-card" data-image="left">
+          <figcaption><h3>Seedream 5.5</h3><span class="dimensions"></span></figcaption>
+          <button type="button" class="image-frame" aria-label="放大 Seedream 5.5 结果"><img alt=""><span class="frame-zoom" aria-hidden="true">放大</span></button>
+        </figure>
+        <figure class="image-card right-card" data-image="right">
+          <figcaption><h3>Seedream 5.0 Pro</h3><span class="dimensions"></span></figcaption>
+          <button type="button" class="image-frame" aria-label="放大 Seedream 5.0 Pro 结果"><img alt=""><span class="frame-zoom" aria-hidden="true">放大</span></button>
+        </figure>
+      </div>
+    </section>
+    <section id="review" class="review" aria-labelledby="review-heading" hidden>
+      <header>
+        <h2 id="review-heading" tabindex="-1">对比结论</h2>
+        <p id="review-intro" class="review-intro" hidden></p>
+      </header>
+      <div id="review-sections" class="review-sections"></div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-heading">
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <div>
+          <h2 id="viewer-heading"></h2>
+          <p id="viewer-caption"></p>
+        </div>
+        <div class="viewer-actions">
+          <button id="viewer-zoom" type="button" aria-pressed="false">原尺寸</button>
+          <button id="viewer-close" type="button" autofocus>关闭</button>
+        </div>
+      </header>
+      <div class="viewer-media" id="viewer-media">
+        <img id="viewer-image" alt="">
+      </div>
+    </div>
+  </dialog>
+  <noscript><p class="unavailable">打开 JavaScript 后即可切换样本和光影。</p></noscript>
+</body>
+</html>
